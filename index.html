@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Insight Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__badge">Academic demo</div>
+    <h1>Research Insight Studio</h1>
+    <p class="hero__lede">Upload your survey CSV, pick a question, and instantly explore response distributions and comparisons.</p>
+    <div class="cta-row">
+      <label class="upload-btn">
+        <input type="file" id="fileInput" accept=".csv" hidden>
+        <span>Upload CSV</span>
+      </label>
+      <button id="loadSample" class="ghost-btn">Load sample data</button>
+    </div>
+    <p class="note">Expected format: Qualtrics-style CSV exports (3 header rows). The first 17 columns are metadata and ignored. Standard one-header CSVs still work.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Controls</h2>
+      <div class="control">
+        <label for="questionColumn">Question to analyze</label>
+        <select id="questionColumn"></select>
+      </div>
+      <div class="control">
+        <label for="categoryColumn">Filter column (optional)</label>
+        <select id="categoryColumn"></select>
+      </div>
+      <div class="control">
+        <label for="categoryValues">Filter values</label>
+        <select id="categoryValues" multiple></select>
+        <p class="micro">Tip: hold Cmd/Ctrl to pick multiple groups.</p>
+      </div>
+      <div class="control">
+        <label for="analysisType">Analysis</label>
+        <select id="analysisType">
+          <option value="distribution">Response distribution</option>
+          <option value="table">Raw table</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="chartStyle">Chart style</label>
+        <select id="chartStyle">
+          <option value="bar">Bar</option>
+          <option value="pie">Pie</option>
+          <option value="line">Line</option>
+        </select>
+      </div>
+      <button id="refresh" class="primary">Run analysis</button>
+    </section>
+
+    <section class="panel results">
+      <div class="stats" id="stats"></div>
+      <canvas id="chart" height="160"></canvas>
+      <div id="tableWrapper"></div>
+      <div class="alert" id="status"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Privacy-friendly: all computation happens in your browser. Publish by pushing these files to any static host (GitHub Pages, Netlify, Vercel).</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
